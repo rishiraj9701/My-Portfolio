@@ -7,23 +7,23 @@ export default function Preloader({ onComplete }) {
   const [index, setIndex] = useState(0)
   const [progress, setProgress] = useState(0)
 
-  // Cycle through developer sequence with comfortable ~500ms dwell time
+  // Cycle through developer sequence with comfortable ~360ms dwell time
   useEffect(() => {
     if (index === words.length - 1) return
 
     const timeout = setTimeout(() => {
       setIndex((prev) => prev + 1)
-    }, 500)
+    }, 360)
 
     return () => clearTimeout(timeout)
   }, [index])
 
-  // Continuous progress counter from 00 to 100 synced to ~2.1s with smooth easeInOut
+  // Continuous progress counter from 00 to 100 synced to ~1.4s with smooth easeInOut
   useEffect(() => {
     let frameId
     let doneTimeout
     const startTime = performance.now()
-    const duration = 2100
+    const duration = 1400
 
     const easeInOutCubic = (t) => {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
@@ -39,10 +39,10 @@ export default function Preloader({ onComplete }) {
       if (progressRatio < 1) {
         frameId = requestAnimationFrame(updateCounter)
       } else {
-        // Hold on final "rishi." mark for ~200ms before split-shutter opens (total dwell ~650ms, ~2.3s total)
+        // Brief hold on final "rishi." mark for ~150ms before split-shutter opens
         doneTimeout = setTimeout(() => {
           if (onComplete) onComplete()
-        }, 200)
+        }, 150)
       }
     }
 
@@ -101,11 +101,14 @@ export default function Preloader({ onComplete }) {
             </motion.div>
           </AnimatePresence>
 
-          {/* Minimal hairline progress bar directly underneath */}
+          {/* Minimal hairline progress bar directly underneath (GPU-composited scaleX, zero layout reflow) */}
           <div className="w-36 sm:w-44 h-[2px] bg-white/15 rounded-full overflow-hidden mt-6">
             <div
-              className="h-full bg-white rounded-full transition-all duration-75 ease-out"
-              style={{ width: `${progress}%` }}
+              className="h-full w-full bg-white rounded-full origin-left will-change-transform"
+              style={{
+                transform: `scaleX(${progress / 100})`,
+                transition: 'transform 75ms ease-out',
+              }}
             />
           </div>
         </div>

@@ -169,7 +169,7 @@ export default function About() {
                 className="group inline-flex items-center gap-3 text-sm font-sans font-medium text-[#141413] hover:text-[#141413]/70 transition-colors"
               >
                 <span>View selected work</span>
-                <span className="w-8 h-[1px] bg-[#141413] group-hover:w-12 transition-all duration-300" />
+                <span className="w-12 h-[1px] bg-[#141413] origin-left scale-x-[0.67] group-hover:scale-x-100 transition-transform duration-300 will-change-transform" />
                 <span className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
                   ↗
                 </span>

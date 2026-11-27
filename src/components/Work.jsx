@@ -6,7 +6,7 @@ const projects = [
     id: 'flowgrid',
     title: 'FlowGrid',
     stack: 'React • Node.js • PostgreSQL',
-    image: '/images/flowgrid.png',
+    image: '/images/flowgrid.webp',
     liveUrl: 'https://flowgrid-gamma.vercel.app/',
     githubUrl: 'https://github.com/rishiraj9701/Flowgrid',
   },
@@ -14,7 +14,7 @@ const projects = [
     id: 'flothe',
     title: 'Flothe',
     stack: 'React • Framer Motion • Tailwind',
-    image: '/images/flothe.png',
+    image: '/images/flothe.webp',
     liveUrl: 'https://flothe.vercel.app',
     githubUrl: 'https://github.com/rishiraj9701/Flothe',
   },
@@ -22,7 +22,7 @@ const projects = [
     id: 'billbox',
     title: 'Billbox Invoicing',
     stack: 'React • TypeScript • GSAP',
-    image: '/images/billbox.png',
+    image: '/images/billbox.webp',
     liveUrl: 'https://billbox-invoicing.vercel.app',
     githubUrl: 'https://github.com/rishiraj9701/billbox-invoicing',
   },
@@ -152,6 +152,10 @@ export default function Work() {
                         <img
                           src={proj.image}
                           alt={proj.title}
+                          width={1280}
+                          height={1600}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-contain"
                         />
                       ) : (

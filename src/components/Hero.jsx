@@ -209,8 +209,13 @@ export default function Hero({ isLoaded = true }) {
           <div className="absolute -bottom-2 inset-x-8 h-10 bg-black/20 blur-xl rounded-full -z-10" />
 
           <img
-            src="/assets/rishi-cutout.png"
+            src="/assets/rishi-cutout.webp"
             alt="Rishi Raj Shukla"
+            width={769}
+            height={1024}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             className="w-auto max-w-none object-contain object-bottom pointer-events-none select-none h-[72vh] sm:h-[78vh] md:h-[82vh] lg:h-[86vh] xl:h-[88vh] max-h-[920px]"
             style={{
               mixBlendMode: 'normal',
