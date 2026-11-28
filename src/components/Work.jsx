@@ -27,6 +27,14 @@ const projects = [
     githubUrl: 'https://github.com/rishiraj9701/billbox-invoicing',
   },
   {
+    id: 'retro-cassette',
+    title: 'Retro Cassette Player',
+    stack: 'React • Tailwind CSS • Web Audio API',
+    image: '/images/audio-player.webp',
+    liveUrl: 'https://audio-player-chi-three.vercel.app/',
+    githubUrl: null,
+  },
+  {
     id: 'emotion-v2',
     title: 'Emotion Detection System V2',
     stack: 'Python • FastAPI • TensorFlow',
