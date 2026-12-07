@@ -186,6 +186,7 @@ export default function Hero({ isLoaded = true }) {
       {/* ========================================================= */}
       {/* LAYER 2: Foreground Portrait Cutout (z-20 Foreground)     */}
       {/* ========================================================= */}
+      <h1 className="sr-only">Rishi Raj Shukla — Web Designer &amp; Full-Stack Developer</h1>
       <motion.div
         className="absolute inset-x-0 bottom-0 z-20 flex justify-center pointer-events-none"
         style={{
@@ -210,7 +211,7 @@ export default function Hero({ isLoaded = true }) {
 
           <img
             src="/assets/rishi-cutout.webp"
-            alt="Rishi Raj Shukla"
+            alt="Rishi Raj Shukla — Web Designer & Full-Stack Developer"
             width={769}
             height={1024}
             loading="eager"
