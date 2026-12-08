@@ -10,6 +10,7 @@ import Footer from './components/Footer'
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useEffect(() => {
     if (isLoading) {
@@ -26,12 +27,12 @@ export default function App() {
           <Preloader onComplete={() => setIsLoading(false)} />
         )}
       </AnimatePresence>
-      <Navbar />
+      <Navbar isOpen={isMenuOpen} setIsOpen={setIsMenuOpen} />
       <Hero isLoaded={!isLoading} />
       <About />
       <Work />
       <Contact />
-      <Footer />
+      <Footer isMenuOpen={isMenuOpen} />
     </main>
   )
 }

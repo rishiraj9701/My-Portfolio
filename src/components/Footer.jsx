@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 const LETTERS = ['r', 'i', 's', 'h', 'i']
 
-export default function Footer() {
+export default function Footer({ isMenuOpen = false }) {
   const [showBackToTop, setShowBackToTop] = useState(false)
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export default function Footer() {
 
       {/* Bottom-Right Back to Top Icon Button - Visible Past About Section */}
       <AnimatePresence>
-        {showBackToTop && (
+        {showBackToTop && !isMenuOpen && (
           <motion.button
             type="button"
             onClick={scrollToTop}

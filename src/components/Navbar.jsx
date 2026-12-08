@@ -23,8 +23,7 @@ const letterBounceVariants = {
   }),
 }
 
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
+export default function Navbar({ isOpen, setIsOpen }) {
   const [isPastHero, setIsPastHero] = useState(false)
 
   useEffect(() => {
