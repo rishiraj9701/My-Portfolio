@@ -11,9 +11,17 @@ const projects = [
     githubUrl: 'https://github.com/rishiraj9701/Flowgrid',
   },
   {
+    id: 'inboxtrack',
+    title: 'InboxTrack',
+    stack: 'Next.js • TypeScript • PostgreSQL • Prisma',
+    image: '/images/inboxtrack.webp',
+    liveUrl: 'https://inboxtrack.vercel.app',
+    githubUrl: 'https://github.com/rishiraj9701/InboxTrack',
+  },
+  {
     id: 'flothe',
     title: 'Flothe',
-    stack: 'React • Framer Motion • Tailwind',
+    stack: 'Next.js • Framer Motion • Tailwind',
     image: '/images/flothe.webp',
     liveUrl: 'https://flothe.vercel.app',
     githubUrl: 'https://github.com/rishiraj9701/Flothe',
