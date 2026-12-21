@@ -162,8 +162,8 @@ export default function About() {
               ))}
             </div>
 
-            {/* Minimal Editorial CTA Below Ledger */}
-            <div className="mt-8">
+            {/* Minimal Editorial CTAs Below Ledger */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
                 href="#work"
                 className="group inline-flex items-center gap-3 text-sm font-sans font-medium text-[#141413] hover:text-[#141413]/70 transition-colors"
@@ -172,6 +172,17 @@ export default function About() {
                 <span className="w-12 h-[1px] bg-[#141413] origin-left scale-x-[0.67] group-hover:scale-x-100 transition-transform duration-300 will-change-transform" />
                 <span className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
                   ↗
+                </span>
+              </a>
+
+              <a
+                href="/resume.pdf"
+                download="Rishi-Raj-Shukla-Resume.pdf"
+                className="group inline-flex items-center gap-1.5 text-sm font-sans font-medium text-[#141413] hover:text-[#141413]/70 transition-colors"
+              >
+                <span>Resume</span>
+                <span className="transform group-hover:translate-y-0.5 transition-transform duration-300">
+                  ↓
                 </span>
               </a>
             </div>

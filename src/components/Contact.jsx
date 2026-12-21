@@ -123,6 +123,13 @@ export default function Contact() {
               >
                 LINKEDIN ↗
               </a>
+              <a
+                href="/resume.pdf"
+                download="Rishi-Raj-Shukla-Resume.pdf"
+                className="hover:opacity-60 transition-opacity"
+              >
+                RESUME ↓
+              </a>
             </motion.div>
           </div>
 

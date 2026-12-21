@@ -5,6 +5,7 @@ const projects = [
   {
     id: 'flowgrid',
     title: 'FlowGrid',
+    description: 'Multi-workspace project management SaaS powered by RBAC and PostgreSQL',
     stack: 'React • Node.js • PostgreSQL',
     image: '/images/flowgrid.webp',
     liveUrl: 'https://flowgrid-gamma.vercel.app/',
@@ -13,6 +14,7 @@ const projects = [
   {
     id: 'inboxtrack',
     title: 'InboxTrack',
+    description: 'Automated job application tracker with Gmail OAuth sync and Prisma',
     stack: 'Next.js • TypeScript • PostgreSQL • Prisma',
     image: '/images/inboxtrack.webp',
     liveUrl: 'https://inboxtrack.vercel.app',
@@ -21,6 +23,7 @@ const projects = [
   {
     id: 'flothe',
     title: 'Flothe',
+    description: 'Interactive café landing page with Next.js and Framer Motion choreography',
     stack: 'Next.js • Framer Motion • Tailwind',
     image: '/images/flothe.webp',
     liveUrl: 'https://flothe.vercel.app',
@@ -29,6 +32,7 @@ const projects = [
   {
     id: 'billbox',
     title: 'Billbox Invoicing',
+    description: 'SaaS invoicing landing page engineered with GSAP timelines and TypeScript',
     stack: 'React • TypeScript • GSAP',
     image: '/images/billbox.webp',
     liveUrl: 'https://billbox-invoicing.vercel.app',
@@ -37,6 +41,7 @@ const projects = [
   {
     id: 'retro-cassette',
     title: 'Retro Cassette Player',
+    description: 'Nostalgic cassette music player powered by Web Audio API synthesis',
     stack: 'React • Tailwind CSS • Web Audio API',
     image: '/images/audio-player.webp',
     liveUrl: 'https://audio-player-chi-three.vercel.app/',
@@ -45,6 +50,7 @@ const projects = [
   {
     id: 'emotion-v2',
     title: 'Emotion Detection System V2',
+    description: 'Real-time facial emotion detector built with FastAPI and TensorFlow inference',
     stack: 'Python • FastAPI • TensorFlow',
     image: null,
     liveUrl: null,
@@ -119,10 +125,15 @@ export default function Work() {
               }}
               className="group py-8 md:py-11 border-t border-[#141413]/15 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 cursor-pointer relative transition-colors duration-300"
             >
-              {/* Left: Project Title (Only hovered row changes color) */}
-              <h3 className="font-sans text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#141413] group-hover:text-[#141413]/55 transition-colors duration-300">
-                {project.title}
-              </h3>
+              {/* Left: Project Title & Description (Only hovered row changes color) */}
+              <div className="flex flex-col gap-1.5 md:gap-2">
+                <h3 className="font-sans text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#141413] group-hover:text-[#141413]/55 transition-colors duration-300">
+                  {project.title}
+                </h3>
+                <p className="font-sans text-xs md:text-sm font-normal text-[#141413]/65 group-hover:text-[#141413]/45 transition-colors duration-300 tracking-tight">
+                  {project.description}
+                </p>
+              </div>
 
               {/* Right: Stack Label */}
               <div className="flex items-center justify-between md:justify-end shrink-0">

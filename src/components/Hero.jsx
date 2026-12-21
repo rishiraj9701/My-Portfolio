@@ -244,8 +244,9 @@ export default function Hero({ isLoaded = true }) {
         }}
       >
         {/* Bottom-Left: Role Descriptor */}
-        <div className="flex items-center gap-2">
-          <span>WEB DEVELOPER — FRONTEND &amp; FULL-STACK</span>
+        <div className="flex flex-col leading-relaxed">
+          <span>FULL-STACK REACT &amp; NODE.JS DEV</span>
+          <span>BUILDING SCALABLE WEB PRODUCTS</span>
         </div>
 
         {/* Bottom-Right: Vertical Hairline Indicator + SCROLL */}
@@ -256,7 +257,7 @@ export default function Hero({ isLoaded = true }) {
           }}
           className="flex items-center gap-3 cursor-pointer hover:opacity-75 transition-opacity"
         >
-          <span>SCROLL</span>
+          <span>VIEW WORK</span>
           <div className="relative h-5 w-[1px] bg-white/25 overflow-hidden">
             <motion.div
               animate={{ y: [-20, 20] }}

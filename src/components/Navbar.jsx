@@ -196,6 +196,13 @@ export default function Navbar({ isOpen, setIsOpen }) {
                   >
                     LINKEDIN ↗
                   </a>
+                  <a
+                    href="/resume.pdf"
+                    download="Rishi-Raj-Shukla-Resume.pdf"
+                    className="hover:text-[#F4F1EC] transition-colors"
+                  >
+                    RESUME ↓
+                  </a>
                 </div>
               </motion.div>
             </motion.aside>
