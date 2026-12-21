@@ -188,7 +188,7 @@ export default function Hero({ isLoaded = true }) {
       {/* ========================================================= */}
       <h1 className="sr-only">Rishi Raj Shukla — Web Designer &amp; Full-Stack Developer</h1>
       <motion.div
-        className="absolute inset-x-0 bottom-0 z-20 flex justify-center pointer-events-none"
+        className="absolute inset-x-0 -bottom-[10px] z-20 flex justify-center pointer-events-none"
         style={{
           x: isTouchDevice ? 0 : portraitX,
           y: isTouchDevice ? 0 : portraitY,
