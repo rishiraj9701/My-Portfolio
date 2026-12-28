@@ -22,7 +22,6 @@ export default function Hero({ isLoaded = true }) {
   const smoothMouseY = useSpring(mouseY, { stiffness: 60, damping: 25, mass: 0.5 })
 
   // Parallax transforms: Background text moves slightly in opposition
-  const textX = useTransform(smoothMouseX, [-0.5, 0.5], [16, -16])
   const textY = useTransform(smoothMouseY, [-0.5, 0.5], [8, -8])
 
   // Parallax transforms: Foreground portrait shifts gently towards cursor for layered depth
@@ -30,7 +29,6 @@ export default function Hero({ isLoaded = true }) {
   const portraitY = useTransform(smoothMouseY, [-0.5, 0.5], [-6, 6])
 
   // Parallax transforms: Role callout shifts subtly
-  const calloutX = useTransform(smoothMouseX, [-0.5, 0.5], [-6, 6])
   const calloutY = useTransform(smoothMouseY, [-0.5, 0.5], [-4, 4])
 
   // Scroll velocity tracking for direction reversal
@@ -78,7 +76,9 @@ export default function Hero({ isLoaded = true }) {
   const [isTouchDevice, setIsTouchDevice] = useState(false)
 
   useEffect(() => {
-    setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0)
+    const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0
+    setIsTouchDevice(touch)
+    if (touch) return
 
     const handleMouseMove = (e) => {
       const { innerWidth, innerHeight } = window
@@ -88,7 +88,7 @@ export default function Hero({ isLoaded = true }) {
       mouseY.set(y)
     }
 
-    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mousemove', handleMouseMove, { passive: true })
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [mouseX, mouseY])
 
@@ -96,7 +96,7 @@ export default function Hero({ isLoaded = true }) {
     <section 
       id="home"
       aria-label="Hero Section"
-      className="relative w-full h-screen overflow-hidden select-none flex items-center justify-center"
+      className="relative w-full h-screen overflow-hidden select-text flex items-center justify-center"
       style={{
         background: 'linear-gradient(135deg, #C9B9A5 0%, #B3A491 50%, #988976 100%)',
       }}
@@ -216,7 +216,7 @@ export default function Hero({ isLoaded = true }) {
             height={1024}
             loading="eager"
             decoding="async"
-            fetchPriority="high"
+            fetchpriority="high"
             className="w-auto max-w-none object-contain object-bottom pointer-events-none select-none h-[72vh] sm:h-[78vh] md:h-[82vh] lg:h-[86vh] xl:h-[88vh] max-h-[920px]"
             style={{
               mixBlendMode: 'normal',

@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
+
+const categories = ['All', 'Full-Stack', 'Frontend', 'AI / ML']
 
 const projects = [
   {
     id: 'flowgrid',
     title: 'FlowGrid',
+    category: 'Full-Stack',
     description: 'Multi-workspace project management SaaS powered by RBAC and PostgreSQL',
     stack: 'React • Node.js • PostgreSQL',
     image: '/images/flowgrid.webp',
@@ -14,6 +17,7 @@ const projects = [
   {
     id: 'inboxtrack',
     title: 'InboxTrack',
+    category: 'Full-Stack',
     description: 'Automated job application tracker with Gmail OAuth sync and Prisma',
     stack: 'Next.js • TypeScript • PostgreSQL • Prisma',
     image: '/images/inboxtrack.webp',
@@ -21,8 +25,31 @@ const projects = [
     githubUrl: 'https://github.com/rishiraj9701/InboxTrack',
   },
   {
+    id: 'emotion-v2',
+    title: 'Emotion Detection System V2',
+    category: 'AI / ML',
+    description: 'Real-time facial emotion detector built with FastAPI and TensorFlow inference',
+    stack: 'Python • FastAPI • TensorFlow',
+    image: null,
+    liveUrl: null,
+    githubUrl: 'https://github.com/rishiraj9701/Emotion-Detection-System-V2',
+  },
+  {
+    id: 'shelf',
+    title: 'Shelf',
+    category: 'Frontend',
+    description: 'Cross-device synced bookmark manager and launcher with QR sync and curated collections',
+    stack: 'React • TypeScript • Tailwind CSS • Sync',
+    image: '/images/shelf.webp',
+    previewBg: 'bg-[#121214]',
+    imageClass: 'w-full h-full object-cover object-top',
+    liveUrl: 'https://shelf-bookmark.vercel.app/',
+    githubUrl: 'https://github.com/rishiraj9701/shelf',
+  },
+  {
     id: 'flothe',
     title: 'Flothe',
+    category: 'Frontend',
     description: 'Interactive café landing page with Next.js and Framer Motion choreography',
     stack: 'Next.js • Framer Motion • Tailwind',
     image: '/images/flothe.webp',
@@ -32,6 +59,7 @@ const projects = [
   {
     id: 'billbox',
     title: 'Billbox Invoicing',
+    category: 'Frontend',
     description: 'SaaS invoicing landing page engineered with GSAP timelines and TypeScript',
     stack: 'React • TypeScript • GSAP',
     image: '/images/billbox.webp',
@@ -41,27 +69,25 @@ const projects = [
   {
     id: 'retro-cassette',
     title: 'Retro Cassette Player',
+    category: 'Frontend',
     description: 'Nostalgic cassette music player powered by Web Audio API synthesis',
     stack: 'React • Tailwind CSS • Web Audio API',
     image: '/images/audio-player.webp',
     liveUrl: 'https://audio-player-chi-three.vercel.app/',
     githubUrl: null,
   },
-  {
-    id: 'emotion-v2',
-    title: 'Emotion Detection System V2',
-    description: 'Real-time facial emotion detector built with FastAPI and TensorFlow inference',
-    stack: 'Python • FastAPI • TensorFlow',
-    image: null,
-    liveUrl: null,
-    githubUrl: 'https://github.com/rishiraj9701/Emotion-Detection-System-V2',
-  },
 ]
 
 export default function Work() {
+  const [activeCategory, setActiveCategory] = useState('All')
   const [activeProject, setActiveProject] = useState(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [isTouchDevice, setIsTouchDevice] = useState(false)
+
+  const filteredProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((project) => project.category === activeCategory)
 
   const mouseX = useMotionValue(-200)
   const mouseY = useMotionValue(-200)
@@ -70,18 +96,27 @@ export default function Work() {
   const smoothY = useSpring(mouseY, { stiffness: 180, damping: 22, mass: 0.6 })
 
   useEffect(() => {
-    setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0)
+    const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0
+    setIsTouchDevice(touch)
+    if (touch) return
 
     const handleMouseMove = (e) => {
       mouseX.set(e.clientX)
       mouseY.set(e.clientY)
     }
 
-    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mousemove', handleMouseMove, { passive: true })
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [mouseX, mouseY])
 
+  const handleCategoryChange = (category) => {
+    if (category === activeCategory) return
+    setActiveProject(null)
+    setActiveCategory(category)
+  }
+
   const handleRowClick = (project) => {
+    if (window.getSelection()?.toString().trim()) return
     const targetUrl = project.liveUrl || project.githubUrl
     if (targetUrl) {
       window.open(targetUrl, '_blank', 'noopener,noreferrer')
@@ -92,57 +127,99 @@ export default function Work() {
     <section
       id="work"
       aria-label="Selected Work"
-      className="relative w-full bg-[#F4F1EC] pt-12 md:pt-16 pb-8 md:pb-12 px-8 md:px-16 lg:px-24 select-none"
+      className="relative w-full bg-[#F4F1EC] pt-12 md:pt-16 pb-8 md:pb-12 px-8 md:px-16 lg:px-24 select-text"
     >
       <div className="w-full max-w-7xl mx-auto">
-        {/* Section Eyebrow */}
-        <div className="mb-10 md:mb-14">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-xs uppercase tracking-[0.2em] font-normal text-[#141413]/50"
-          >
+        {/* Section Eyebrow & Category Filter Tabs */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-10 md:mb-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6"
+        >
+          <span className="block text-xs uppercase tracking-[0.2em] font-normal text-[#141413]/50">
             SELECTED WORK
-          </motion.span>
-        </div>
+          </span>
+
+          <nav
+            aria-label="Filter projects by category"
+            className="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 select-none"
+          >
+            {categories.map((category) => {
+              const isActive = activeCategory === category
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => handleCategoryChange(category)}
+                  aria-pressed={isActive}
+                  className={`relative pb-1 font-sans text-xs uppercase tracking-[0.18em] transition-colors duration-300 cursor-pointer ${
+                    isActive
+                      ? 'font-medium text-[#141413]'
+                      : 'font-normal text-[#141413]/45 hover:text-[#141413]/75'
+                  }`}
+                >
+                  {category}
+                  {isActive && (
+                    <motion.span
+                      layoutId="work-filter-underline"
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute left-0 right-0 bottom-0 h-px bg-[#141413]"
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </nav>
+        </motion.div>
 
         {/* Project Rows List */}
         <div
           className="border-b border-[#141413]/15"
           onMouseLeave={() => !isTouchDevice && setActiveProject(null)}
         >
-          {projects.map((project, index) => (
-            <div
-              key={project.id}
-              onClick={() => handleRowClick(project)}
-              onMouseEnter={() => {
-                if (!isTouchDevice) {
-                  setActiveProject(project)
-                  setActiveIndex(index)
-                }
-              }}
-              className="group py-8 md:py-11 border-t border-[#141413]/15 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 cursor-pointer relative transition-colors duration-300"
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              {/* Left: Project Title & Description (Only hovered row changes color) */}
-              <div className="flex flex-col gap-1.5 md:gap-2">
-                <h3 className="font-sans text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#141413] group-hover:text-[#141413]/55 transition-colors duration-300">
-                  {project.title}
-                </h3>
-                <p className="font-sans text-xs md:text-sm font-normal text-[#141413]/65 group-hover:text-[#141413]/45 transition-colors duration-300 tracking-tight">
-                  {project.description}
-                </p>
-              </div>
+              {filteredProjects.map((project) => (
+                <div
+                  key={project.id}
+                  onClick={() => handleRowClick(project)}
+                  onMouseEnter={() => {
+                    if (!isTouchDevice) {
+                      const canonicalIndex = projects.findIndex((p) => p.id === project.id)
+                      setActiveProject(project)
+                      setActiveIndex(canonicalIndex === -1 ? 0 : canonicalIndex)
+                    }
+                  }}
+                  className="group py-8 md:py-11 border-t border-[#141413]/15 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 cursor-pointer relative transition-colors duration-300"
+                >
+                  {/* Left: Project Title & Description (Only hovered row changes color) */}
+                  <div className="flex flex-col gap-1.5 md:gap-2">
+                    <h3 className="font-sans text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#141413] group-hover:text-[#141413]/55 transition-colors duration-300">
+                      {project.title}
+                    </h3>
+                    <p className="font-sans text-xs md:text-sm font-normal text-[#141413]/65 group-hover:text-[#141413]/45 transition-colors duration-300 tracking-tight">
+                      {project.description}
+                    </p>
+                  </div>
 
-              {/* Right: Stack Label */}
-              <div className="flex items-center justify-between md:justify-end shrink-0">
-                <span className="font-sans text-xs md:text-sm text-[#141413]/65 group-hover:text-[#141413]/45 transition-colors duration-300 text-left md:text-right tracking-tight">
-                  {project.stack}
-                </span>
-              </div>
-            </div>
-          ))}
+                  {/* Right: Stack Label */}
+                  <div className="flex items-center justify-between md:justify-end shrink-0">
+                    <span className="font-sans text-xs md:text-sm text-[#141413]/65 group-hover:text-[#141413]/45 transition-colors duration-300 text-left md:text-right tracking-tight">
+                      {project.stack}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
@@ -161,10 +238,10 @@ export default function Work() {
               }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => activeProject && handleRowClick(activeProject)}
-              className="w-72 sm:w-80 h-80 sm:h-96 rounded-none bg-[#141413] border border-[#141413] shadow-[0_24px_60px_rgba(20,20,19,0.35)] relative flex items-center justify-center cursor-pointer overflow-hidden"
+              className={`w-72 sm:w-80 h-80 sm:h-96 rounded-none ${activeProject?.previewBg || 'bg-[#141413]'} border border-[#141413] shadow-[0_24px_60px_rgba(20,20,19,0.35)] relative flex items-center justify-center cursor-pointer overflow-hidden`}
             >
               {/* Clipped Viewport for the Vertical Reel Carousel */}
-              <div className="w-full h-full overflow-hidden relative bg-[#141413]">
+              <div className={`w-full h-full overflow-hidden relative ${activeProject?.previewBg || 'bg-[#141413]'}`}>
                 <motion.div
                   className="w-full h-full flex flex-col will-change-transform"
                   animate={{ y: `-${(activeIndex ?? 0) * 100}%` }}
@@ -173,7 +250,7 @@ export default function Work() {
                   {projects.map((proj) => (
                     <div
                       key={proj.id}
-                      className="w-full h-full shrink-0 flex items-center justify-center p-3 sm:p-4 bg-[#141413] overflow-hidden"
+                      className={`w-full h-full shrink-0 flex items-center justify-center p-3 sm:p-4 ${proj.previewBg || 'bg-[#141413]'} overflow-hidden`}
                     >
                       {proj.image ? (
                         <img
@@ -183,7 +260,7 @@ export default function Work() {
                           height={1600}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-contain"
+                          className={proj.imageClass || 'w-full h-full object-contain'}
                         />
                       ) : (
                         <div className="w-full h-full p-6 flex flex-col justify-between bg-[#141413] text-[#F4F1EC] select-none">

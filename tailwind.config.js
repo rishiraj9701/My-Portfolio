@@ -6,14 +6,6 @@ export default {
   ],
   theme: {
     extend: {
-      colors: {
-        studio: {
-          light: '#9E9D9A',
-          DEFAULT: '#8E8D8A',
-          dark: '#7D7C79',
-          deep: '#6C6B68'
-        }
-      },
       fontFamily: {
         sans: [
           '"DM Sans"',

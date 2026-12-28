@@ -31,14 +31,14 @@ export default function Footer({ isMenuOpen = false }) {
 
   return (
     <footer
-      className="overflow-hidden relative pt-12 md:pt-16 pb-0 mb-0 w-full flex flex-col items-center justify-end select-none text-[#141413]"
+      className="overflow-hidden relative pt-12 md:pt-16 pb-0 mb-0 w-full flex flex-col items-center justify-end select-text text-[#141413]"
       style={{
         background: 'linear-gradient(to top, #C1B39F 0%, #D7CBB9 42%, #EAE3D8 76%, #F4F1EC 100%)',
       }}
     >
       {/* Centered Wordmark with Locked 10% Bottom Cut-Off (90% Clearly Visible) */}
-      <div className="w-full flex justify-center items-end overflow-hidden select-none pointer-events-none translate-y-[10%]">
-        <div className="font-sans font-bold tracking-[-0.045em] leading-[0.74] text-[28vw] sm:text-[27vw] md:text-[25vw] text-[#141413] text-center inline-flex justify-center items-end select-none pointer-events-auto">
+      <div className="w-full flex justify-center items-end overflow-hidden pointer-events-none translate-y-[10%]">
+        <div className="font-sans font-bold tracking-[-0.045em] leading-[0.74] text-[28vw] sm:text-[27vw] md:text-[25vw] text-[#141413] text-center inline-flex justify-center items-end pointer-events-auto">
           {LETTERS.map((char, index) => (
             <motion.span
               key={`rishi-letter-${index}`}

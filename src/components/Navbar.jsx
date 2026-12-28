@@ -38,6 +38,15 @@ export default function Navbar({ isOpen, setIsOpen }) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, setIsOpen])
+
   const handleBrandClick = (e) => {
     e.preventDefault()
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -134,7 +143,7 @@ export default function Navbar({ isOpen, setIsOpen }) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 h-full w-full sm:w-1/2 z-40 bg-[#141413] text-[#F4F1EC] border-l border-[#F4F1EC]/15 shadow-2xl flex flex-col justify-between p-8 sm:p-12 md:p-16 select-none overflow-y-auto"
+              className="fixed top-0 right-0 h-full w-full sm:w-1/2 z-40 bg-[#141413] text-[#F4F1EC] border-l border-[#F4F1EC]/15 shadow-2xl flex flex-col justify-between p-8 sm:p-12 md:p-16 select-text overflow-y-auto"
             >
               {/* Top: Header & Nav Links */}
               <div className="pt-8 sm:pt-4">

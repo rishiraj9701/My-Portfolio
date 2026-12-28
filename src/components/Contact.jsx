@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
 export default function Contact() {
@@ -9,13 +9,39 @@ export default function Contact() {
     email: '',
     message: '',
   })
+  const copyTimerRef = useRef(null)
+  const submitTimerRef = useRef(null)
 
   const email = 'work.rishirajshukla@gmail.com'
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(email)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      if (submitTimerRef.current) clearTimeout(submitTimerRef.current)
+    }
+  }, [])
+
+  const handleCopy = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email)
+      } else {
+        const textarea = document.createElement('textarea')
+        textarea.value = email
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'absolute'
+        textarea.style.left = '-9999px'
+        document.body.appendChild(textarea)
+        textarea.select()
+        document.execCommand('copy')
+        document.body.removeChild(textarea)
+      }
+      setCopied(true)
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard write unavailable or blocked by browser permissions
+    }
   }
 
   const handleSubmit = (e) => {
@@ -24,17 +50,18 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     )
-    window.open(`mailto:${email}?subject=${subject}&body=${body}`, '_blank')
+    window.open(`mailto:${email}?subject=${subject}&body=${body}`, '_blank', 'noopener,noreferrer')
     setIsSubmitted(true)
     setFormData({ name: '', email: '', message: '' })
-    setTimeout(() => setIsSubmitted(false), 5000)
+    if (submitTimerRef.current) clearTimeout(submitTimerRef.current)
+    submitTimerRef.current = setTimeout(() => setIsSubmitted(false), 5000)
   }
 
   return (
     <section
       id="contact"
       aria-label="Contact Section"
-      className="relative w-full bg-[#F4F1EC] text-[#141413] pt-8 md:pt-12 pb-10 md:pb-14 px-8 md:px-16 lg:px-24 select-none mt-0"
+      className="relative w-full bg-[#F4F1EC] text-[#141413] py-24 md:py-32 px-8 md:px-16 lg:px-24 select-text mt-0"
     >
       <div className="w-full max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
@@ -48,7 +75,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-block font-sans text-xs uppercase tracking-[0.2em] font-normal text-[#141413]/50 mb-5"
+              className="inline-block font-sans text-xs uppercase tracking-[0.2em] font-normal text-[#141413]/50 mb-7 md:mb-8"
             >
               CONTACT
             </motion.span>
@@ -70,7 +97,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-10 md:mt-12 flex flex-wrap items-center gap-4 sm:gap-6"
+              className="mt-12 md:mt-16 flex flex-wrap items-center gap-4 sm:gap-6"
             >
               <a
                 href={`mailto:${email}`}
@@ -94,9 +121,9 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 font-sans text-sm text-[#141413]/65 max-w-xl leading-relaxed"
+              className="mt-10 font-sans text-sm text-[#141413]/65 max-w-xl leading-relaxed"
             >
-              Open to Frontend and Full-Stack engineering roles, internships, and project collaborations. Based in Kanpur, India — working worldwide.
+              Open to Frontend and Full-Stack engineering roles, internships, and project collaborations. Based in Delhi, India — working worldwide.
             </motion.p>
 
             {/* Social Links */}
@@ -105,7 +132,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 flex items-center gap-6 font-sans text-xs uppercase tracking-[0.18em] font-medium text-[#141413]"
+              className="mt-10 md:mt-12 flex items-center gap-6 font-sans text-xs uppercase tracking-[0.18em] font-medium text-[#141413]"
             >
               <a
                 href="https://github.com/rishiraj9701"
@@ -141,9 +168,9 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 w-full lg:pt-6"
+            className="lg:col-span-6 w-full lg:pt-8"
           >
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8 w-full">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-10 md:gap-11 w-full">
               {/* Name Field */}
               <div className="flex flex-col gap-2">
                 <label
@@ -197,12 +224,12 @@ export default function Contact() {
                   placeholder="Tell me about your project, role, or idea..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-transparent border-b border-[#141413]/20 focus:border-[#141413] py-3 font-sans text-base text-[#141413] placeholder:text-[#141413]/30 outline-none transition-colors resize-none"
+                  className="w-full min-h-[130px] bg-transparent border-b border-[#141413]/20 focus:border-[#141413] py-3 font-sans text-base text-[#141413] placeholder:text-[#141413]/30 outline-none transition-colors resize-none"
                 />
               </div>
 
               {/* Submit Button & Confirmation Feedback */}
-              <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="pt-4 md:pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <button
                   type="submit"
                   className="px-7 py-3.5 rounded-full bg-[#141413] text-[#F4F1EC] font-sans text-xs uppercase tracking-[0.18em] font-medium hover:opacity-85 transition-opacity cursor-pointer focus:outline-none"

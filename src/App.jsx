@@ -4,6 +4,7 @@ import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
+import Experience from './components/Experience'
 import Work from './components/Work'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -13,15 +14,14 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'auto'
+    document.body.style.overflowY = isLoading ? 'hidden' : ''
+    return () => {
+      document.body.style.overflowY = ''
     }
   }, [isLoading])
 
   return (
-    <main className="w-full min-h-screen overflow-x-hidden bg-[#B3A491]">
+    <main className="relative w-full min-h-screen overflow-x-hidden bg-[#B3A491]">
       <AnimatePresence mode="wait">
         {isLoading && (
           <Preloader onComplete={() => setIsLoading(false)} />
@@ -30,6 +30,7 @@ export default function App() {
       <Navbar isOpen={isMenuOpen} setIsOpen={setIsMenuOpen} />
       <Hero isLoaded={!isLoading} />
       <About />
+      <Experience />
       <Work />
       <Contact />
       <Footer isMenuOpen={isMenuOpen} />

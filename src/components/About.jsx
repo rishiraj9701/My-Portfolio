@@ -115,7 +115,7 @@ export default function About() {
       ref={containerRef}
       id="about"
       aria-label="About Statement"
-      className="relative w-full bg-[#F4F1EC] pt-28 md:pt-36 pb-12 md:pb-16 px-8 md:px-16 lg:px-24 select-none"
+      className="relative w-full bg-[#F4F1EC] pt-28 md:pt-36 pb-12 md:pb-16 px-8 md:px-16 lg:px-24 select-text"
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* 12-Column Asymmetric Grid */}
