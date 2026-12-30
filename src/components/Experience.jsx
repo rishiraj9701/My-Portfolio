@@ -7,10 +7,10 @@ const experiences = [
     period: 'Jun 2026 – Nov 2026',
     meta: 'Full-time',
     durationBadge: '6 Months',
-    role: 'Full Stack Developer Intern',
+    role: 'AI Full Stack Developer Intern',
     company: 'MorfildoTech Pvt. Ltd.',
     bullets: [
-      'Built, shipped, and actively maintained end-to-end production modules across full-stack applications, bridging React interfaces with Node.js & Express APIs and handling ongoing reliability.',
+      'Built, shipped, and actively maintained end-to-end production modules across full-stack applications, bridging React interfaces with Node.js & Express REST APIs and ensuring ongoing reliability.',
       'Integrated AI-powered features and LLM workflows into product surfaces to automate repetitive tasks and improve user experience.',
       'Collaborated daily with senior engineers in an agile environment on code reviews, performance tuning, and shipping production-ready releases.',
     ],

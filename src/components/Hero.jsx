@@ -246,7 +246,7 @@ export default function Hero({ isLoaded = true }) {
         {/* Bottom-Left: Role Descriptor */}
         <div className="flex flex-col leading-relaxed">
           <span>FULL-STACK REACT &amp; NODE.JS DEV</span>
-          <span>BUILDING SCALABLE WEB PRODUCTS</span>
+          <span>BUILDING SCALABLE AI &amp; WEB PRODUCTS</span>
         </div>
 
         {/* Bottom-Right: Vertical Hairline Indicator + SCROLL */}
